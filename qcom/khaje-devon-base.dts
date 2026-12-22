@@ -14,7 +14,7 @@
 #include "graphics/gpu/khaje-gpu.dtsi"
 #include "display/display/khaje-sde.dtsi"
 #include "camera/khaje-camera.dtsi"
-#include "audio/bengal-audio.dtsi"
+#include "audio/bengal-audio-devon.dtsi"
 #include "video/khaje-vidc.dtsi"
 #include "wlan/khaje-cnss.dtsi"
 #include "bt/khaje-bt.dtsi"
