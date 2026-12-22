@@ -193,3 +193,9 @@
 		reg = <0x42>;
 	};
 };
+
+/* Bus numbers of the SoundWire masters: without them both ask for bus 0 */
+&aliases {
+	swr0 = "/soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@a730000/va_swr_master";
+	swr1 = "/soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@a600000/rx_swr_master";
+};
