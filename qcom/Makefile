@@ -123,6 +123,13 @@ KHAJE_BASE_DTB += khaje-moto-base.dtb
 KHAJE_BOARDS += khaje-rhode-evt-overlay.dtbo
 endif
 
+ifeq ($(CONFIG_DEVON_DTB),y)
+KHAJE_BASE_DTB += khaje-devon-base.dtb
+KHAJE_BOARDS += khaje-devon-evt-overlay.dtbo \
+		khaje-devon-dvt2-overlay.dtbo \
+		khaje-devon-pvt-overlay.dtbo
+endif
+
 ifeq ($(CONFIG_FOGONA_DTB),y)
 KHAJE_BASE_DTB += khaje-moto-base.dtb
 KHAJE_BOARDS += khaje-fogona-evt-overlay.dtbo \

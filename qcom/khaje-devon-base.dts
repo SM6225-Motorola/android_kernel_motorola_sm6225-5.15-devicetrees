@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Base DTB for the Moto G32 (devon), shipped in vendor_boot.
+ *
+ * The 5.15 reference splits display, GPU, camera, audio, video, WLAN and BT
+ * into techpack overlays that the platform build merges into the base DTB.
+ * This port ships a single base DTB plus the devon board overlays, so the
+ * techpack SoC nodes are included here instead.
+ */
+
+/dts-v1/;
+
+#include "khaje-moto-base.dtsi"
+#include "graphics/gpu/khaje-gpu.dtsi"
+#include "display/display/khaje-sde.dtsi"
+#include "camera/khaje-camera.dtsi"
+#include "audio/bengal-audio.dtsi"
+#include "video/khaje-vidc.dtsi"
+#include "wlan/khaje-cnss.dtsi"
+#include "bt/khaje-bt.dtsi"
+
+/ {
+	qcom,board-id = <0 0>;
+	channel-id-map = "";
+/*
+ * Some nodes need labels assigned to appear in __symbols__
+ */
+	chosen: chosen { };
+	aliases: aliases { };
+	reserved_memory: reserved-memory { };
+	mot_batterydata: qcom,battery-data { };
+	utags: utags { };
+	hw: hw { };
+};
+
+/*
+ * khaje.dtsi places ramoops dynamically and gives it all to pmsg. Drop the
+ * dynamic placement: khaje-moto-common-overlay.dtsi adds the fixed address and
+ * the console/pmsg/record sizes also used by the 4.19 kernel, so either kernel
+ * can read the log left by the other one.
+ */
+&ramoops_mem {
+	/delete-property/ alloc-ranges;
+	/delete-property/ size;
+	/delete-property/ mem-type;
+};
