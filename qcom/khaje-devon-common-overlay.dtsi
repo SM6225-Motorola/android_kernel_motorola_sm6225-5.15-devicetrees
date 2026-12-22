@@ -154,6 +154,26 @@
 		status = "disabled";
 	};
 
+	/*
+	 * 5.15 binds a sensor only to its first thermal zone. Disable the
+	 * platform zones that share a sensor with the devon ones below.
+	 */
+	pa-therm0 {
+		status = "disabled";
+	};
+
+	quiet-therm {
+		status = "disabled";
+	};
+
+	camera-therm {
+		status = "disabled";
+	};
+
+	emmc-ufs-therm {
+		status = "disabled";
+	};
+
 	pa_therm0 {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
