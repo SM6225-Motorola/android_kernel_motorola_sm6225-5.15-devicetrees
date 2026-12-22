@@ -1,6 +1,11 @@
 #include <dt-bindings/clock/qcom,gcc-khaje.h>
-#include <dt-bindings/msm/msm-camera.h>
+#include <dt-bindings/msm-camera.h>
 #include "khaje-camera-flash-pwm.dtsi"
+
+&pm6125_flash_gpio {
+	/* gpio8 */
+	moto,flash-pwm-gpio = <&pm6125_gpios 8 0>;
+};
 
 &tlmm {
 	cam_sensor_mclk0_active: cam_sensor_mclk0_active {
